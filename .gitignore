@@ -225,3 +225,8 @@ __marimo__/
 .streamlit/secrets.toml
 
 .idea/
+
+infra/migrations/env.py
+infra/migrations/script.py.mako
+infra/migrations/versions/
+alembic.ini
