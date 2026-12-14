@@ -1,7 +1,7 @@
 from redis.asyncio import Redis
 
-from workers.worker_a.schema.order_book import OrderBookSnapshot
-from workers.worker_a.schema.events import OrderBookEvent
+from workers.core.schema.order_book import OrderBookSnapshot
+from workers.core.schema.events import OrderBookEvent
 
 
 class RedisPubSubPublisher:

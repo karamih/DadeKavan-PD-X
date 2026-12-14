@@ -1,7 +1,7 @@
 from collections.abc import Sequence
 
 from workers.worker_a.services.instrument_resolver import InstrumentResolver
-from workers.worker_a.schema.instrument import Instrument
+from workers.core.schema.instrument import Instrument
 
 
 class InstrumentRegistry:

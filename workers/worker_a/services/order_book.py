@@ -3,8 +3,8 @@ from datetime import datetime, timezone
 from collections.abc import Sequence
 
 from workers.worker_a.ports.http_client import JsonHttpClient
-from workers.worker_a.schema.instrument import Instrument
-from workers.worker_a.schema.order_book import OrderBookLevel, OrderBookSnapshot
+from workers.core.schema.instrument import Instrument
+from workers.core.schema.order_book import OrderBookLevel, OrderBookSnapshot
 from workers.worker_a.exceptions.order_book import OrderBookDataError
 
 

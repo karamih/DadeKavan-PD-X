@@ -2,7 +2,7 @@ from typing import Literal
 
 from pydantic import BaseModel
 
-from workers.worker_a.schema.order_book import OrderBookSnapshot
+from workers.core.schema.order_book import OrderBookSnapshot
 
 
 class OrderBookEvent(BaseModel):

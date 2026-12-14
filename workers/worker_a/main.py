@@ -52,7 +52,7 @@ async def main() -> None:
                 registry=registry,
                 order_book_service=order_book_service,
                 publisher=publisher,
-                interval_seconds=settings.worker_a_polling_interval,
+                interval_seconds=10,
             )
 
             await orchestrator.run()

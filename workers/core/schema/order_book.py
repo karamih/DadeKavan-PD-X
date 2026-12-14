@@ -2,7 +2,7 @@ from datetime import datetime
 from decimal import Decimal
 
 from pydantic import BaseModel
-from workers.worker_a.schema.instrument import Instrument
+from workers.core.schema.instrument import Instrument
 
 
 class OrderBookLevel(BaseModel):

@@ -5,7 +5,7 @@ from collections.abc import Sequence
 from workers.worker_a.services.instrument_registry import InstrumentRegistry
 from workers.worker_a.services.order_book import OrderBook
 from workers.worker_a.ports.event_publisher import OrderBookEventPublisher
-from workers.worker_a.schema.instrument import Instrument
+from workers.core.schema.instrument import Instrument
 
 
 class WorkerAOrchestrator:
