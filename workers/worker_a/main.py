@@ -1,8 +1,10 @@
+
 import asyncio
 
 import aiohttp
 
 from workers.core.redis.client import create_redis_client
+
 from workers.worker_a.adapters.aiohttp_client import AioHttpJsonClient
 from workers.worker_a.adapters.redis_publisher import RedisPubSubPublisher
 
@@ -13,19 +15,23 @@ from workers.worker_a.services.instrument_resolver import InstrumentResolver
 from workers.worker_a.services.instrument_registry import InstrumentRegistry
 from workers.worker_a.services.order_book import OrderBook
 
+from workers.worker_a.orchestrator import WorkerAOrchestrator
+
+
+REDIS_HOST = "127.0.0.1"
+REDIS_PORT = 6204
+
+POLLING_INTERVAL = 0.350
+MAX_CONCURRENCY = 5
+
 
 async def main() -> None:
-    redis_client = create_redis_client(host="127.0.0.1",port=6204)
+    redis_client = create_redis_client(
+        host=REDIS_HOST,
+        port=REDIS_PORT
+    )
 
     try:
-        await redis_client.ping()
-        print("Redis connection successful.")
-
-        publisher = RedisPubSubPublisher(
-            redis_client=redis_client,
-            channel="Dade",
-        )
-
         async with aiohttp.ClientSession() as session:
             http_client = AioHttpJsonClient(session=session)
 
@@ -39,29 +45,32 @@ async def main() -> None:
                 resolver=resolver,
             )
 
-            await registry.initialize()
-
             order_book_service = OrderBook(
                 http_client=http_client,
                 base_url=ORDER_BOOK_URL,
-                max_concurrency=5,
+                max_concurrency=MAX_CONCURRENCY,
             )
 
-            instruments = registry.get_all()
+            publisher = RedisPubSubPublisher(
+                redis_client=redis_client,
+                channel='Dade',
+            )
 
-            snapshots = await order_book_service.fetch_many(instruments)
+            orchestrator = WorkerAOrchestrator(
+                registry=registry,
+                order_book_service=order_book_service,
+                publisher=publisher,
+                interval_seconds=POLLING_INTERVAL,
+            )
 
-            for snapshot in snapshots:
-                subscriber_count = await publisher.publish(snapshot)
-
-                print(
-                    f"Published: {snapshot.instrument.symbol} | "
-                    f"Subscribers: {subscriber_count}"
-                )
+            await orchestrator.run()
 
     finally:
         await redis_client.aclose()
 
 
 if __name__ == "__main__":
-    asyncio.run(main())
+    try:
+        asyncio.run(main())
+    except KeyboardInterrupt:
+        print("\nWorkerA interrupted by user.")
