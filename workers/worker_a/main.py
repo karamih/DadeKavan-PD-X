@@ -1,23 +1,26 @@
 import asyncio
 
 import aiohttp
+from pretty import pprint
 
-from worker_a.adapters.aiohttp_client import AioHttpJsonClient
-from worker_a.order_book import OrderBook
+from adapters.aiohttp_client import AioHttpJsonClient
+from services.instrument_resolver import InstrumentResolver
+from services.instrument_registry import InstrumentRegistry
+from constants.endpoints import INSTRUMENT_CODE_URL
+from constants.symbols import SYMBOLS
 
-BASE_URL = "https://cdn.tsetmc.com/api/BestLimits/"
-INS_CODE = "2400322364771558"
 
 async def main():
     async with aiohttp.ClientSession() as session:
         http_client = AioHttpJsonClient(session=session)
-        order_book = OrderBook(
-            http_client=http_client,
-            base_url=BASE_URL
-        )
 
-        data = await order_book.get_order_book(ins_code=INS_CODE)
-        print(data)
+        resolver = InstrumentResolver(http_client=http_client, base_url=INSTRUMENT_CODE_URL)
+
+        registry = InstrumentRegistry(symbols=SYMBOLS, resolver=resolver)
+        await registry.initialize()
+        for instrument in registry.get_all():   
+            pprint(instrument.model_dump())
+        
 
 
 if __name__ == "__main__":

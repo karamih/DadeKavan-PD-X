@@ -1,5 +1,5 @@
 from typing import Any
-from worker_a.ports.http_client import JsonHttpClient
+from ports.http_client import JsonHttpClient
 
 class OrderBook:
     def __init__(self, http_client:JsonHttpClient, base_url:str) -> None:
