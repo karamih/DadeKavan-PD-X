@@ -1,0 +1,43 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}DadeKavan{% endblock %}</title>
+
+    <link
+        rel="stylesheet"
+        href="{% static 'accounts/css/style.css' %}"
+    >
+</head>
+
+<body>
+    <main class="page-shell">
+        <header class="topbar">
+            <a class="brand" href="{% url 'accounts:login' %}">
+                <span class="brand-mark">D</span>
+                <span>DadeKavan</span>
+            </a>
+
+            {% if request.user.is_authenticated %}
+                <form method="post" action="{% url 'accounts:logout' %}">
+                    {% csrf_token %}
+                    <button class="button button-ghost" type="submit">
+                        Sign out
+                    </button>
+                </form>
+            {% endif %}
+        </header>
+
+        <section class="content">
+            {% block content %}{% endblock %}
+        </section>
+
+        <footer class="footer">
+            DadeKavan · Real-time Data Platform
+        </footer>
+    </main>
+</body>
+</html>

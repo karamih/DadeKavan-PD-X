@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block title %}Edit Profile | DadeKavan{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h1>Edit your profile</h1>
+    <p class="subtitle">Update your personal information.</p>
+
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        {{ form.as_p }}
+
+        <div class="actions">
+            <button class="button button-primary" type="submit">
+                Save changes
+            </button>
+
+            <a href="{% url 'accounts:profile' %}">
+                Cancel
+            </a>
+        </div>
+    </form>
+</div>
+{% endblock %}

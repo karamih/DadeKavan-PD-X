@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+
+{% block title %}My Profile | DadeKavan{% endblock %}
+
+{% block content %}
+<div class="card card-wide">
+    <div class="profile-header">
+        {% if user.photo %}
+            <img
+                class="profile-photo"
+                src="{{ user.photo.url }}"
+                alt="Profile photo"
+            >
+        {% else %}
+            <div class="profile-photo"></div>
+        {% endif %}
+
+        <div>
+            <h1>{{ user.get_full_name|default:user.username }}</h1>
+            <p class="subtitle">{{ user.email }}</p>
+        </div>
+    </div>
+
+    <div class="profile-details">
+        <div class="detail">
+            <span class="detail-label">Username</span>
+            <span class="detail-value">{{ user.username }}</span>
+        </div>
+
+        <div class="detail">
+            <span class="detail-label">Email</span>
+            <span class="detail-value">{{ user.email }}</span>
+        </div>
+
+        <div class="detail">
+            <span class="detail-label">First name</span>
+            <span class="detail-value">{{ user.first_name|default:"—" }}</span>
+        </div>
+
+        <div class="detail">
+            <span class="detail-label">Last name</span>
+            <span class="detail-value">{{ user.last_name|default:"—" }}</span>
+        </div>
+
+        <div class="detail">
+            <span class="detail-label">Created at</span>
+            <span class="detail-value">{{ user.created_at|date:"Y-m-d H:i" }}</span>
+        </div>
+
+        <div class="detail">
+            <span class="detail-label">Last updated</span>
+            <span class="detail-value">{{ user.updated_at|date:"Y-m-d H:i" }}</span>
+        </div>
+    </div>
+
+    <div class="actions">
+        <a class="button button-primary"
+           href="{% url 'accounts:profile_edit' %}">
+            Edit profile
+        </a>
+    </div>
+</div>
+{% endblock %}

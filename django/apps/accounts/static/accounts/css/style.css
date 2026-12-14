@@ -1,0 +1,278 @@
+:root {
+    font-family: Inter, "Segoe UI", sans-serif;
+    color: #172033;
+    background: #101827;
+
+    --primary: #3659d9;
+    --primary-hover: #2948bb;
+    --surface: #ffffff;
+    --muted: #748096;
+    --border: #e5e9f0;
+    --danger: #c03948;
+    --radius: 14px;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background:
+        radial-gradient(circle at 15% 15%, #243b65 0, transparent 35%),
+        radial-gradient(circle at 85% 85%, #26345a 0, transparent 35%),
+        #101827;
+}
+
+button,
+input {
+    font: inherit;
+}
+
+.page-shell {
+    width: min(100% - 40px, 1100px);
+    min-height: 100vh;
+    margin: auto;
+    display: flex;
+    flex-direction: column;
+}
+
+.topbar {
+    height: 88px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: white;
+    text-decoration: none;
+    font-size: 19px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+}
+
+.brand-mark {
+    width: 38px;
+    height: 38px;
+    display: grid;
+    place-items: center;
+    background: var(--primary);
+    border-radius: 12px;
+    color: white;
+}
+
+.content {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 45px 0;
+}
+
+.footer {
+    padding: 25px 0;
+    color: #9ba8bd;
+    font-size: 12px;
+    text-align: center;
+}
+
+.card {
+    width: 100%;
+    max-width: 470px;
+    padding: 38px;
+    background: var(--surface);
+    border-radius: var(--radius);
+    box-shadow: 0 24px 70px #00000030;
+}
+
+.card-wide {
+    max-width: 650px;
+}
+
+.card h1 {
+    margin: 0 0 10px;
+    font-size: 27px;
+    letter-spacing: -0.8px;
+}
+
+.subtitle {
+    margin: 0 0 28px;
+    color: var(--muted);
+    line-height: 1.6;
+    font-size: 14px;
+}
+
+form p {
+    margin: 0 0 18px;
+}
+
+label {
+    display: block;
+    margin-bottom: 8px;
+    color: #39445a;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+input:not([type="checkbox"]):not([type="file"]) {
+    width: 100%;
+    min-height: 46px;
+    padding: 11px 13px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    outline: none;
+    background: #fbfcfe;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+input:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px #3659d91a;
+}
+
+input[type="file"] {
+    width: 100%;
+    padding: 10px 0;
+    color: var(--muted);
+}
+
+.helptext {
+    display: block;
+    margin-top: 6px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+ul.errorlist {
+    margin: 7px 0;
+    padding-left: 18px;
+    color: var(--danger);
+    font-size: 12px;
+}
+
+.form-errors,
+.error-message {
+    margin-bottom: 18px;
+    padding: 12px;
+    border-radius: 8px;
+    background: #fff0f1;
+    color: var(--danger);
+    font-size: 13px;
+}
+
+.button {
+    min-height: 46px;
+    padding: 0 20px;
+    border: 0;
+    border-radius: 9px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: background 0.2s, transform 0.2s;
+}
+
+.button-primary {
+    width: 100%;
+    background: var(--primary);
+    color: white;
+}
+
+.button-primary:hover {
+    background: var(--primary-hover);
+    transform: translateY(-1px);
+}
+
+.button-ghost {
+    background: #ffffff18;
+    color: white;
+}
+
+.button-ghost:hover {
+    background: #ffffff30;
+}
+
+.form-footer {
+    margin-top: 22px;
+    color: var(--muted);
+    text-align: center;
+    font-size: 13px;
+}
+
+a {
+    color: var(--primary);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+.profile-photo {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    object-fit: cover;
+    background: #edf0f7;
+    border: 4px solid #eef1f8;
+}
+
+.profile-header {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 28px;
+}
+
+.profile-details {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.detail {
+    padding: 16px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow-wrap: anywhere;
+}
+
+.detail-label {
+    display: block;
+    margin-bottom: 7px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.detail-value {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+@media (max-width: 600px) {
+    .page-shell {
+        width: min(100% - 24px, 1100px);
+    }
+
+    .card {
+        padding: 26px 20px;
+    }
+
+    .profile-details {
+        grid-template-columns: 1fr;
+    }
+
+    .actions {
+        flex-direction: column;
+    }
+}

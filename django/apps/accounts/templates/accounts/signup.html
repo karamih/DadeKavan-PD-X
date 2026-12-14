@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block title %}Create Account | DadeKavan{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h1>Create your account</h1>
+    <p class="subtitle">Join DadeKavan and get started.</p>
+
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+
+        <button class="button button-primary" type="submit">
+            Create account
+        </button>
+    </form>
+
+    <div class="form-footer">
+        Already have an account?
+        <a href="{% url 'accounts:login' %}">Sign in</a>
+    </div>
+</div>
+{% endblock %}
