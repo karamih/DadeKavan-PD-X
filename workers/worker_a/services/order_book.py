@@ -2,10 +2,10 @@ import asyncio
 from datetime import datetime, timezone
 from collections.abc import Sequence
 
-from ports.http_client import JsonHttpClient
-from schema.instrument import Instrument
-from schema.order_book import OrderBookLevel, OrderBookSnapshot
-from exceptions.order_book import OrderBookDataError
+from workers.worker_a.ports.http_client import JsonHttpClient
+from workers.worker_a.schema.instrument import Instrument
+from workers.worker_a.schema.order_book import OrderBookLevel, OrderBookSnapshot
+from workers.worker_a.exceptions.order_book import OrderBookDataError
 
 class OrderBook:
     def __init__(self, http_client:JsonHttpClient, base_url:str, max_concurrency:int=5) -> None:
@@ -39,7 +39,7 @@ class OrderBook:
         ]
 
         return OrderBookSnapshot(
-            fetchec_at=datetime.now(timezone.utc),
+            fetched_at=datetime.now(timezone.utc),
             instrument=instrument,
             levels=levels
         )

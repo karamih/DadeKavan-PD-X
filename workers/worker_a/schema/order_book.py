@@ -2,7 +2,7 @@ from datetime import datetime
 from decimal import Decimal
 
 from pydantic import BaseModel
-from schema.instrument import Instrument
+from workers.worker_a.schema.instrument import Instrument
 
 
 class OrderBookLevel(BaseModel):
@@ -16,6 +16,6 @@ class OrderBookLevel(BaseModel):
 
 
 class OrderBookSnapshot(BaseModel):
-    fetchec_at: datetime
+    fetched_at: datetime
     instrument: Instrument
     levels: list[OrderBookLevel]

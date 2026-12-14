@@ -1,8 +1,8 @@
 from collections.abc import Sequence
 
-from ports.http_client import JsonHttpClient
-from schema.instrument import Instrument
-from exceptions.instrument import InstrumentNotFoundError
+from workers.worker_a.ports.http_client import JsonHttpClient
+from workers.worker_a.schema.instrument import Instrument
+from workers.worker_a.exceptions.instrument import InstrumentNotFoundError
 
 class InstrumentResolver:
     def __init__(self, http_client: JsonHttpClient, base_url: str) -> None:

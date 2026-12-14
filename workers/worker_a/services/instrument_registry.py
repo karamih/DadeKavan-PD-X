@@ -1,7 +1,7 @@
 from collections.abc import Sequence
 
-from services.instrument_resolver import InstrumentResolver
-from schema.instrument import Instrument
+from workers.worker_a.services.instrument_resolver import InstrumentResolver
+from workers.worker_a.schema.instrument import Instrument
 
 class InstrumentRegistry:
     def __init__(self, symbols:Sequence[str], resolver: InstrumentResolver) -> None:
