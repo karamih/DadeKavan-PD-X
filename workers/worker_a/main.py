@@ -13,14 +13,15 @@ from workers.worker_a.services.instrument_resolver import InstrumentResolver
 from workers.worker_a.services.instrument_registry import InstrumentRegistry
 from workers.worker_a.services.order_book import OrderBook
 from workers.worker_a.orchestrator import WorkerAOrchestrator
-from workers.core.config.settings import settings
+from workers.core.config.redis import redis_settings
+from workers.core.config.worker_a import worker_a_settings
 
 
 async def main() -> None:
     redis_client = create_redis_client(
-        host=settings.redis_host,
-        password=settings.redis_password.get_secret_value(),
-        port=settings.redis_port,
+        host=redis_settings.redis_host,
+        password=redis_settings.redis_password.get_secret_value(),
+        port=redis_settings.redis_port,
     )
 
     try:
@@ -40,19 +41,19 @@ async def main() -> None:
             order_book_service = OrderBook(
                 http_client=http_client,
                 base_url=ORDER_BOOK_URL,
-                max_concurrency=settings.worker_a_max_concurrency,
+                max_concurrency=worker_a_settings.worker_a_max_concurrency,
             )
 
             publisher = RedisPubSubPublisher(
                 redis_client=redis_client,
-                channel=settings.redis_channel,
+                channel=redis_settings.redis_channel,
             )
 
             orchestrator = WorkerAOrchestrator(
                 registry=registry,
                 order_book_service=order_book_service,
                 publisher=publisher,
-                interval_seconds=10,
+                interval_seconds=worker_a_settings.worker_a_polling_interval,
             )
 
             await orchestrator.run()

@@ -1,7 +1,7 @@
 import asyncio
 from datetime import datetime, timezone
 
-from workers.core.config.settings import settings
+from workers.core.config.redis import redis_settings
 from workers.core.redis.client import create_redis_client
 from workers.worker_b.adapters.redis_subscriber import RedisPubSubSubscriber
 from workers.worker_b.services.event_processor import (
@@ -23,15 +23,15 @@ async def main() -> None:
         repository = OrderBookRepository(session_factory=database.session_factory)
 
         redis_client = create_redis_client(
-            host=settings.redis_host,
-            port=settings.redis_port,
-            password=settings.redis_password.get_secret_value(),
-            max_connections=settings.redis_max_connections,
+            host=redis_settings.redis_host,
+            port=redis_settings.redis_port,
+            password=redis_settings.redis_password.get_secret_value(),
+            max_connections=redis_settings.redis_max_connections,
         )
 
         subscriber = RedisPubSubSubscriber(
             redis_client=redis_client,
-            channel=settings.redis_channel,
+            channel=redis_settings.redis_channel,
         )
 
         processor = OrderBookEventProcessor()

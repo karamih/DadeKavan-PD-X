@@ -1,4 +1,4 @@
-from workers.core.config.settings import settings
+from workers.core.config.mysql import mysql_settings as settings
 from workers.core.db.session import Database
 
 
