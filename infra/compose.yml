@@ -1,0 +1,106 @@
+
+name: dade-kavan-pd-x
+
+x-python-build: &python-build
+  context: ..
+  dockerfile: infra/Dockerfile
+  args:
+    PYTHON_IMAGE: ${PYTHON_IMAGE:-python:3.15-slim}
+
+services:
+  redis:
+    image: redis:8.6.10
+    container_name: dade-kavan-redis
+
+    ports:
+      - "${REDIS_EXTERNAL_PORT:-6379}:6379"
+
+    volumes:
+      - redis_data:/data
+
+    command:
+      - redis-server
+      - --appendonly
+      - "yes"
+      - --requirepass
+      - ${REDIS_PASSWORD}
+
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - 'redis-cli -a "$${REDIS_PASSWORD}" ping | grep -q PONG'
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 5s
+
+    environment:
+      REDIS_PASSWORD: ${REDIS_PASSWORD}
+
+    restart: unless-stopped
+
+  mysql:
+    image: mysql:lts
+    container_name: dade-kavan-mysql
+
+    environment:
+      MYSQL_DATABASE: ${MYSQL_DATABASE}
+      MYSQL_USER: ${MYSQL_USER}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+
+    ports:
+      - "${MYSQL_EXTERNAL_PORT:-3306}:3306"
+
+    volumes:
+      - mysql_data:/var/lib/mysql
+
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - 'mysqladmin ping -h localhost -uroot -p"$${MYSQL_ROOT_PASSWORD}" --silent'
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+
+    restart: unless-stopped
+
+  worker_a:
+    build: *python-build
+    image: worker_a
+    container_name: workerA
+
+    profiles:
+      - application
+
+    working_dir: /app/workers/worker_a
+
+    command: ["python", "main.py"]
+
+    volumes:
+      - ../workers/worker_a:/app/workers/worker_a
+      - ../workers/core:/app/workers/core
+
+    environment:
+      PYTHONPATH: /app:/app/workers
+
+      REDIS_HOST: ${REDIS_HOST}
+      REDIS_PORT: ${REDIS_PORT}
+      REDIS_PASSWORD: ${REDIS_PASSWORD}
+      REDIS_CHANNEL: ${REDIS_CHANNEL}
+      REDIS_MAX_CONNECTIONS: ${REDIS_MAX_CONNECTIONS}
+
+      WORKER_A_POLLING_INTERVAL: ${WORKER_A_POLLING_INTERVAL}
+      WORKER_A_MAX_CONCURRENCY: ${WORKER_A_MAX_CONCURRENCY}
+
+    depends_on:
+      redis:
+        condition: service_healthy
+
+    init: true
+    restart: unless-stopped
+
+volumes:
+  redis_data:
+  mysql_data:

@@ -1,6 +1,4 @@
-
 import asyncio
-
 import aiohttp
 
 from workers.core.redis.client import create_redis_client
@@ -14,21 +12,15 @@ from workers.worker_a.constants.symbols import SYMBOLS
 from workers.worker_a.services.instrument_resolver import InstrumentResolver
 from workers.worker_a.services.instrument_registry import InstrumentRegistry
 from workers.worker_a.services.order_book import OrderBook
-
 from workers.worker_a.orchestrator import WorkerAOrchestrator
-
-
-REDIS_HOST = "127.0.0.1"
-REDIS_PORT = 6204
-
-POLLING_INTERVAL = 0.350
-MAX_CONCURRENCY = 5
+from workers.core.config.settings import settings
 
 
 async def main() -> None:
     redis_client = create_redis_client(
-        host=REDIS_HOST,
-        port=REDIS_PORT
+        host=settings.redis_host,
+        password=settings.redis_password.get_secret_value(),
+        port=settings.redis_port,
     )
 
     try:
@@ -48,19 +40,19 @@ async def main() -> None:
             order_book_service = OrderBook(
                 http_client=http_client,
                 base_url=ORDER_BOOK_URL,
-                max_concurrency=MAX_CONCURRENCY,
+                max_concurrency=settings.worker_a_max_concurrency,
             )
 
             publisher = RedisPubSubPublisher(
                 redis_client=redis_client,
-                channel='Dade',
+                channel=settings.redis_channel,
             )
 
             orchestrator = WorkerAOrchestrator(
                 registry=registry,
                 order_book_service=order_book_service,
                 publisher=publisher,
-                interval_seconds=POLLING_INTERVAL,
+                interval_seconds=settings.worker_a_polling_interval,
             )
 
             await orchestrator.run()

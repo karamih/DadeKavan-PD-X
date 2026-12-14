@@ -1,0 +1,34 @@
+
+[tool.ruff]
+line-length = 200
+target-version = "py315"
+
+# Directories and files to exclude.
+exclude = [
+    ".git",
+    ".venv",
+    "venv",
+    "__pycache__",
+    ".ruff_cache",
+    "build",
+    "dist",
+]
+
+[tool.ruff.lint]
+select = [
+    "E",      # pycodestyle errors
+    "F",      # Pyflakes
+    "I",      # Import sorting
+    "B",      # Bugbear
+    "UP",     # Python modernization
+    "SIM",    # Simplification
+]
+
+ignore = [
+    "E501",   # Formatter handles line length.
+]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+line-ending = "lf"

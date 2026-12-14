@@ -7,6 +7,7 @@ from workers.worker_a.services.order_book import OrderBook
 from workers.worker_a.ports.event_publisher import OrderBookEventPublisher
 from workers.worker_a.schema.instrument import Instrument
 
+
 class WorkerAOrchestrator:
     def __init__(
         self,
@@ -55,11 +56,9 @@ class WorkerAOrchestrator:
 
         finally:
             print("WorkerA stopped.")
-    
+
     async def _run_cycle(self, instruments: Sequence[Instrument]) -> None:
-        snapshots = await self._order_book_service.fetch_many(
-            instruments
-        )
+        snapshots = await self._order_book_service.fetch_many(instruments)
 
         for snapshot in snapshots:
             await self._publisher.publish(snapshot)
