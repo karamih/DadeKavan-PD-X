@@ -101,6 +101,46 @@ services:
     init: true
     restart: unless-stopped
 
+  worker_b:
+    build: *python-build
+    image: worker_b
+    container_name: workerB
+
+    profiles:
+      - application
+
+    working_dir: /app/workers/worker_b
+
+    command: ["python", "main.py"]
+
+    volumes:
+      - ../workers/worker_b:/app/workers/worker_b
+      - ../workers/core:/app/workers/core
+
+    environment:
+      PYTHONPATH: /app:/app/workers
+
+      REDIS_HOST: ${REDIS_HOST}
+      REDIS_PORT: ${REDIS_PORT}
+      REDIS_PASSWORD: ${REDIS_PASSWORD}
+      REDIS_CHANNEL: ${REDIS_CHANNEL}
+      REDIS_MAX_CONNECTIONS: ${REDIS_MAX_CONNECTIONS}
+
+      MYSQL_HOST: ${MYSQL_HOST}
+      MYSQL_PORT: ${MYSQL_PORT}
+      MYSQL_USER: ${MYSQL_USER}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
+      MYSQL_DATABASE: ${MYSQL_DATABASE}
+
+    depends_on:
+      redis:
+        condition: service_healthy
+      mysql:
+        condition: service_healthy
+
+    init: true
+    restart: unless-stopped
+
 volumes:
   redis_data:
   mysql_data:
