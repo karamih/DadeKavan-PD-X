@@ -1,9 +1,9 @@
 
 COMPOSE = docker compose --env-file .env -f compose.yml
 
-APP_SERVICES = worker_a worker_b django nginx
 WORKER_SERVICES = worker_a worker_b
-WEB_SERVICES = django nginx
+APP_SERVICES = worker_a worker_b django fastapi nginx
+WEB_SERVICES = django fastapi nginx
 INFRA_SERVICES = mysql redis
 
 .PHONY: help config ps
@@ -38,6 +38,7 @@ help:
 	@echo "  make build-worker-a Build WorkerA image"
 	@echo "  make build-worker-b Build WorkerB image"
 	@echo "  make build-django   Build Django image"
+	@echo "  make build-fastapi  Build FastAPI image"
 	@echo ""
 	@echo "Individual services:"
 	@echo "  make up-worker-a    Start WorkerA"
@@ -46,6 +47,8 @@ help:
 	@echo "  make down-worker-b  Stop and remove WorkerB"
 	@echo "  make up-django      Start Django"
 	@echo "  make down-django    Stop and remove Django"
+	@echo "  make up-fastapi     Start FastAPI"
+	@echo "  make down-fastapi   Stop and remove FastAPI"
 	@echo "  make up-nginx       Start Nginx"
 	@echo "  make down-nginx     Stop and remove Nginx"
 	@echo ""
@@ -71,6 +74,7 @@ help:
 	@echo "  make logs-a         Follow WorkerA logs"
 	@echo "  make logs-b         Follow WorkerB logs"
 	@echo "  make logs-django    Follow Django logs"
+	@echo "  make logs-fastapi   Follow FastAPI logs"
 	@echo "  make logs-nginx     Follow Nginx logs"
 	@echo "  make redis-cli      Open Redis CLI"
 
@@ -114,6 +118,9 @@ build-worker-b:
 build-django:
 	$(COMPOSE) --profile application build django
 
+build-fastapi:
+	$(COMPOSE) --profile application build fastapi
+
 # --------------------------------------------------
 # Individual application services
 # --------------------------------------------------
@@ -138,6 +145,13 @@ up-django:
 down-django:
 	$(COMPOSE) stop django
 	$(COMPOSE) rm -f django
+
+up-fastapi:
+	$(COMPOSE) --profile application up -d fastapi
+
+down-fastapi:
+	$(COMPOSE) stop fastapi
+	$(COMPOSE) rm -f fastapi
 
 up-nginx:
 	$(COMPOSE) --profile application up -d nginx
@@ -209,6 +223,9 @@ logs-b:
 
 logs-django:
 	$(COMPOSE) logs -f --tail=100 django
+
+logs-fastapi:
+	$(COMPOSE) logs -f --tail=100 fastapi
 
 logs-nginx:
 	$(COMPOSE) logs -f --tail=100 nginx

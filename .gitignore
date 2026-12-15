@@ -231,3 +231,4 @@ infra/migrations/script.py.mako
 alembic.ini
 
 staticfiles/
+media/

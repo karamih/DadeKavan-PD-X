@@ -199,7 +199,55 @@ services:
 
     depends_on:
       - django
+      - fastapi
 
+    restart: unless-stopped
+
+  fastapi:
+    build: *python-build
+    image: fastapi_app
+    container_name: fastapiApp
+
+    profiles:
+      - application
+
+    working_dir: /app/fastapi
+
+    command:
+      [
+        "uvicorn",
+        "app.main:app",
+        "--host",
+        "0.0.0.0",
+        "--port",
+        "8000",
+        "--workers",
+        "3",
+      ]
+
+    volumes:
+      - ../fastapi:/app/fastapi
+      - ../workers:/app/workers:ro
+      - ../django/media:/app/django/media:ro
+
+    environment:
+      PYTHONPATH: /app
+
+      API_KEY: ${API_KEY}
+
+      MYSQL_HOST: ${MYSQL_HOST}
+      MYSQL_PORT: ${MYSQL_PORT}
+      MYSQL_USER: ${MYSQL_USER}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
+      MYSQL_DATABASE: ${MYSQL_DATABASE}
+
+      MEDIA_ROOT: /app/django/media
+
+    depends_on:
+      mysql:
+        condition: service_healthy
+
+    init: true
     restart: unless-stopped
 
 volumes:
