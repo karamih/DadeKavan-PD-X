@@ -141,6 +141,67 @@ services:
     init: true
     restart: unless-stopped
 
+  django:
+    build: *python-build
+    image: django_app
+    container_name: djangoApp
+
+    profiles:
+      - application
+
+    working_dir: /app/django
+
+    command:
+      [
+        "gunicorn",
+        "config.wsgi:application",
+        "--bind",
+        "0.0.0.0:8000",
+        "--workers",
+        "3",
+      ]
+
+    volumes:
+      - ../django:/app/django
+
+    environment:
+      PYTHONPATH: /app
+
+      SECRET_KEY: ${DJANGO_SECRET_KEY}
+
+      MYSQL_HOST: ${MYSQL_HOST}
+      MYSQL_PORT: ${MYSQL_PORT}
+      MYSQL_USER: ${MYSQL_USER}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
+      MYSQL_DATABASE: ${MYSQL_DATABASE}
+
+    depends_on:
+      mysql:
+        condition: service_healthy
+
+    init: true
+    restart: unless-stopped
+
+  nginx:
+    image: nginx:stable
+    container_name: nginx
+
+    profiles:
+      - application
+
+    ports:
+      - "80:80"
+
+    volumes:
+      - ./nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
+      - ../django/staticfiles:/var/www/django/staticfiles:ro
+      - ../django/media:/var/www/django/media:ro
+
+    depends_on:
+      - django
+
+    restart: unless-stopped
+
 volumes:
   redis_data:
   mysql_data:
