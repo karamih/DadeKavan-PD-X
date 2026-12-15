@@ -21,7 +21,7 @@ class OrderBookLevelModel(Base):
     )
 
     snapshot_id: Mapped[int] = mapped_column(
-        ForeignKey("order_book_snapshots.id", ondelete="CASCADE"),
+        ForeignKey("RTDS.id", ondelete="CASCADE"),
         nullable=False,
     )
 

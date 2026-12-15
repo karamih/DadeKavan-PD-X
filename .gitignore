@@ -228,7 +228,6 @@ __marimo__/
 
 infra/migrations/env.py
 infra/migrations/script.py.mako
-infra/migrations/versions/
 alembic.ini
 
 staticfiles/

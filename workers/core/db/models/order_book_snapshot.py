@@ -14,7 +14,7 @@ if TYPE_CHECKING:
 
 
 class OrderBookSnapshotModel(Base):
-    __tablename__ = "order_book_snapshots"
+    __tablename__ = "RTDS"
 
     id: Mapped[int] = mapped_column(
         primary_key=True,
